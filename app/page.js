@@ -216,15 +216,40 @@ export default function Home() {
   const emptyMsg =
     notice ?? (visible.length === 0 ? { text: clients.length ? '검색 결과가 없습니다.' : '담당 수임처가 없습니다.' } : null);
 
+  const corpCount = clients.filter((c) => !c.isPrivate).length;
+
   return (
     <>
-      <header className="topbar">
+      <aside className="sidebar">
         <div className="brand">
           <span className="logo">a</span>
           <div>
             <h1>autohago</h1>
-            <p>위하고 수임처 자동화</p>
+            <p>세무 업무 자동화 ERP</p>
           </div>
+        </div>
+        <div className="nav-label">업무</div>
+        <nav className="nav">
+          <button className="nav-item on">수임처</button>
+          {tasks.map((t) => (
+            <button key={t.id} className="nav-item" disabled={!t.ready} title={t.ready ? '' : '준비 중입니다'}>
+              {t.name.replace(/ 자동화$/, '')}
+              {!t.ready && <span className="soon">준비 중</span>}
+            </button>
+          ))}
+        </nav>
+        <div className="sidebar-foot">
+          이 PC의 위하고 계정으로
+          <br />
+          작업합니다.
+        </div>
+      </aside>
+
+      <div className="shell">
+      <header className="topbar">
+        <div className="page-title">
+          <span className="eyebrow">CLIENTS</span>
+          <h2>담당 수임처</h2>
         </div>
         <div className="session">
           <span className={`pill ${pillCls}`}>{pillText}</span>
@@ -256,6 +281,37 @@ export default function Home() {
       </header>
 
       <main>
+        <section className="stats">
+          <div className="stat accent">
+            <div className="stat-label">전체 수임처</div>
+            <div className="stat-value">
+              {clients.length}
+              <small>곳</small>
+            </div>
+          </div>
+          <div className="stat">
+            <div className="stat-label">법인</div>
+            <div className="stat-value">
+              {corpCount}
+              <small>곳</small>
+            </div>
+          </div>
+          <div className="stat">
+            <div className="stat-label">개인</div>
+            <div className="stat-value">
+              {clients.length - corpCount}
+              <small>곳</small>
+            </div>
+          </div>
+          <div className="stat">
+            <div className="stat-label">선택</div>
+            <div className="stat-value">
+              {selected.size}
+              <small>곳</small>
+            </div>
+          </div>
+        </section>
+
         <section className="toolbar">
           <input
             className="search"
@@ -306,7 +362,9 @@ export default function Home() {
                       <td className="name">{c.name}</td>
                       <td className="mono nowrap">{fmtBizNo(c.bizNo)}</td>
                       <td className="nowrap">{c.ceo}</td>
-                      <td className={`nowrap ${c.isPrivate ? 'kind-private' : 'kind-corp'}`}>{c.isPrivate ? '개인' : '법인'}</td>
+                      <td className="nowrap">
+                        <span className={`kind ${c.isPrivate ? 'kind-private' : 'kind-corp'}`}>{c.isPrivate ? '개인' : '법인'}</span>
+                      </td>
                       <td>
                         {c.bizCond}
                         <div className="sub">{c.item}</div>
@@ -334,6 +392,7 @@ export default function Home() {
           )}
         </section>
       </main>
+      </div>
 
       <footer className="actionbar">
         <div className="selected">
