@@ -217,7 +217,7 @@ npm install
 npm run web
 ```
 
-`autohago 웹 화면: http://localhost:4310`이 나오면 브라우저에서 **http://localhost:4310** 을 엽니다.
+화면을 준비하는 데 30초쯤 걸립니다. `Ready`가 나오면 브라우저에서 **http://localhost:4310** 을 엽니다.
 
 - 명령 창은 **켜 둔 채로** 씁니다. 창을 닫으면 웹 화면도 멈춥니다.
 - 끌 때는 명령 창에서 `Ctrl + C`를 누릅니다.
@@ -284,8 +284,13 @@ skill/korean-tax-law/SKILL.md  답변 규칙 (Skill)
 scripts/build.mjs              배포 파일 빌드
 dist/                          빌드 결과물 (직원에게 배포하는 파일)
 
-src/web/server.js              웹 화면 서버 (localhost:4310, API)
-src/web/public/                웹 화면 (HTML·CSS·JS)
+app/page.js                    웹 화면 (Next.js, React)
+app/globals.css                웹 화면 스타일
+app/api/*/route.js             웹 화면 API (수임처 목록, 로그인 창, 작업)
+proxy.js                       localhost 외 접속 차단
+src/web/service.js             위하고 브라우저 재사용·수임처 캐시 (API 공용)
+src/wehago-autologin.js        위하고 자동 로그인 (.env의 WEHAGO_ID/PW, Gmail 인증번호)
+src/gmail-code.js              Gmail에서 위하고 인증번호 읽기
 src/wehago-browser.js          위하고 전용 Chrome 프로필 실행·로그인 쿠키 저장
 src/wehago-clients.js          위하고 담당 수임처 목록 조회
 src/wehago-login.js            명령어로 로그인 창 열기 (npm run wehago:login)
@@ -295,7 +300,8 @@ src/wehago-check.js            명령어로 로그인 유지 확인 (npm run weh
 **위하고 관련 참고**
 
 - 위하고 API는 요청마다 서명이 붙어 직접 호출할 수 없습니다. 그래서 창 없는 Chrome으로 위하고 메인 화면을 열고, 화면이 보내는 수임처 목록 응답을 읽습니다. 위하고 화면이 바뀌면 `src/wehago-clients.js`를 고쳐야 할 수 있습니다.
-- 자동화 기능은 `src/web/server.js`의 `TASKS` 목록에 있습니다. 기능을 만들면 해당 작업의 `ready`를 `true`로 바꾸고 실행 코드를 연결합니다.
+- 화면을 고치면서 바로 확인하려면 `npm run web:dev`로 실행합니다(저장하면 화면이 바로 바뀝니다).
+- 자동화 기능은 `src/web/service.js`의 `TASKS` 목록에 있습니다. 기능을 만들면 해당 작업의 `ready`를 `true`로 바꾸고 실행 코드를 연결합니다.
 
 **다시 빌드하기**
 
