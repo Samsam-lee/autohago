@@ -9,6 +9,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openWehago, launchVisible, WEHAGO_URL } from '../wehago-browser.js';
 import { fetchClients } from '../wehago-clients.js';
+import { autoLogin, hasAutoLoginConfig } from '../wehago-autologin.js';
+
+// 프로젝트 루트의 .env (위하고·Gmail 자동 로그인 정보)
+const envPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '.env');
+if (fs.existsSync(envPath)) process.loadEnvFile(envPath);
 
 const PORT = Number(process.env.PORT ?? 4310);
 const HOST = '127.0.0.1';
@@ -61,7 +66,15 @@ let clientsCache = null; // { loggedIn, total, clients, fetchedAt }
 
 async function loadClients(force = false) {
   if (clientsCache && !force) return clientsCache;
-  const result = await withBrowser((page) => fetchClients(page));
+  let result = await withBrowser((page) => fetchClients(page));
+  // 로그인이 풀려 있으면 .env 정보로 자동 로그인을 한 번 시도한다
+  if (!result.loggedIn && hasAutoLoginConfig()) {
+    console.log('위하고 로그인 필요 → 자동 로그인 시도');
+    const login = await withBrowser((page) => autoLogin(page, (m) => console.log(`  자동 로그인: ${m}`)));
+    console.log(`  자동 로그인 결과: ${login.message}${login.screenshot ? ` (${login.screenshot})` : ''}`);
+    if (login.ok) result = await withBrowser((page) => fetchClients(page));
+    else result = { ...result, autoLoginError: login.message };
+  }
   const data = { ...result, fetchedAt: new Date().toISOString() };
   clientsCache = result.loggedIn ? data : null;
   return data;

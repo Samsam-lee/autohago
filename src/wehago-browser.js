@@ -196,20 +196,25 @@ export async function openWehago({ headless = false } = {}) {
 
   const close = async () => {
     // 사용 중 갱신된 로그인 토큰을 다시 저장해 둔다(로그인된 상태일 때만)
-    try {
-      const fresh = (await context.cookies()).filter(isWehagoCookie);
-      if (fresh.some((c) => c.name === 'AUTH_A_TOKEN')) {
-        fs.writeFileSync(STATE_FILE, JSON.stringify({ savedAt: new Date().toISOString(), cookies: fresh }));
-      }
-    } catch {
-      // 이미 닫힌 경우
-    }
+    await saveState(context);
     // Chrome을 정상 종료해야 프로필이 "비정상 종료"로 남지 않는다
     const cdp = await browser.newBrowserCDPSession().catch(() => null);
     await cdp?.send('Browser.close').catch(() => {});
     if (child) await new Promise((r) => (child.exitCode != null ? r() : child.once('exit', r)));
   };
   return { browser, context, page, close };
+}
+
+/** 로그인된 상태(AUTH_A_TOKEN 있음)일 때만 위하고 쿠키를 STATE_FILE에 저장한다. 저장했으면 true. */
+export async function saveState(context) {
+  try {
+    const fresh = (await context.cookies()).filter(isWehagoCookie);
+    if (!fresh.some((c) => c.name === 'AUTH_A_TOKEN')) return false;
+    fs.writeFileSync(STATE_FILE, JSON.stringify({ savedAt: new Date().toISOString(), cookies: fresh }));
+    return true;
+  } catch {
+    return false; // 이미 닫힌 경우
+  }
 }
 
 /** 로그인 화면(비밀번호 입력칸)이 보이는지 확인한다. */
