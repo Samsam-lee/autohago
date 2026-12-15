@@ -2,7 +2,7 @@
 //
 // 위하고 API 요청은 서명(wehago-sign)이 붙어 있어 직접 호출할 수 없다.
 // 그래서 위하고 메인 화면이 스스로 보내는 목록 요청(Tmain)의 응답을 읽는다.
-// 한 페이지 20건 제한만 늘려서 한 번에 전체를 받는다.
+// 한 페이지 20건 제한을 늘리고 탭을 "전체"로 고정해 한 번에 모든 수임처를 받는다.
 
 const TMAIN = '/taxagent/com/Tmain/';
 const MAIN_URL = 'https://www.wehago.com/#/main';
@@ -35,6 +35,8 @@ export async function fetchClients(page) {
     await page.route(`**${TMAIN}`, async (route) => {
       const p = new URLSearchParams(route.request().postData() ?? '');
       p.set('limit', '1000');
+      // 탭 구분: 2 전체, 0 T edge 사용, 1 T edge 미사용. 위하고 화면에서 마지막에 고른 탭과 상관없이 항상 전체를 받는다
+      p.set('gubun_join', '2');
       await route.continue({ postData: p.toString() });
     });
     routed.add(page);
