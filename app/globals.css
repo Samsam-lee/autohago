@@ -1,28 +1,28 @@
-/* 디자인 토큰: 짙은 청록(틸) + 연두 포인트, Pretendard, 옅은 그림자 카드 */
+/* 디자인 토큰: 위하고 브랜드 색상(파랑 #1c90fb, 네이비 #012978), Pretendard, 옅은 그림자 카드 */
 :root {
-  --primary: #005051;
-  --primary-deep: #00393a;
-  --primary-deeper: #002829;
-  --action: #00797a;
-  --action-hover: #00696a;
-  --lime: #addb86;
-  --tint: #f0f7f7;
-  --tint-strong: #e4f1ef;
-  --bg: #f6faf9;
+  --primary: #1873d6;
+  --primary-deep: #012978;
+  --primary-deeper: #0b1d47;
+  --action: #1c90fb;
+  --action-hover: #0f7de6;
+  --accent: #6cbcff;
+  --tint: #e9f5ff;
+  --tint-strong: #d6ebff;
+  --bg: #f5f7fa;
   --surface: #ffffff;
-  --ink: #122120;
-  --body: #3b4b4a;
-  --muted: #5a7472;
-  --line: #dce9e8;
-  --line-soft: #e9f1f0;
-  --ok: #2e8b7f;
-  --ok-soft: #e3f3f0;
-  --warn: #b3402f;
-  --warn-soft: #fbeae7;
-  --on-dark: #f2fafa;
-  --on-dark-muted: #9fc3c2;
-  --shadow-sm: 0 1px 2px #00393a0d, 0 4px 12px #00393a0d;
-  --shadow-md: 0 2px 6px #00393a0f, 0 14px 40px #00393a1a;
+  --ink: #222222;
+  --body: #4a4a4a;
+  --muted: #6f6f6f;
+  --line: #e1e1e1;
+  --line-soft: #ededed;
+  --ok: #0f9a5f;
+  --ok-soft: #e4f8ee;
+  --warn: #e0373b;
+  --warn-soft: #ffeced;
+  --on-dark: #f3f7ff;
+  --on-dark-muted: #a3b6d9;
+  --shadow-sm: 0 1px 2px #0b1d470d, 0 4px 12px #0b1d470d;
+  --shadow-md: 0 2px 6px #0b1d470f, 0 14px 40px #0b1d471a;
   --radius: 10px;
   --sidebar: 232px;
   font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
@@ -60,7 +60,7 @@ button:disabled { cursor: not-allowed; }
   padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 600;
 }
 .nav-item:hover:not(:disabled) { background: #ffffff0d; color: var(--on-dark); }
-.nav-item.on { background: var(--primary); color: #fff; box-shadow: inset 3px 0 0 var(--lime); }
+.nav-item.on { background: var(--primary); color: #fff; box-shadow: inset 3px 0 0 var(--accent); }
 .nav-item:disabled { opacity: .55; cursor: default; }
 .nav-item .soon { font-size: 10.5px; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: #ffffff14; }
 .sidebar-foot { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #ffffff14; font-size: 12px; color: var(--on-dark-muted); line-height: 1.6; }
@@ -88,11 +88,11 @@ button:disabled { cursor: not-allowed; }
   padding: 8px 14px; border-radius: 6px; font-size: 13.5px; font-weight: 650;
   transition: background .15s, border-color .15s;
 }
-.btn:hover:not(:disabled) { border-color: #a7c4c2; background: var(--tint); }
-.btn:disabled { color: #9db3b1; }
+.btn:hover:not(:disabled) { border-color: #9cc9f5; background: var(--tint); }
+.btn:disabled { color: #b4b4b4; }
 .btn-primary { background: var(--action); border-color: var(--action); color: #fff; }
 .btn-primary:hover:not(:disabled) { background: var(--action-hover); border-color: var(--action-hover); }
-.btn-primary:disabled { background: #b5d3d2; border-color: #b5d3d2; color: #fff; }
+.btn-primary:disabled { background: #b9dcfd; border-color: #b9dcfd; color: #fff; }
 .btn .soon { font-size: 11px; font-weight: 500; opacity: 0.85; margin-left: 6px; }
 
 main { flex: 1; padding: 24px 32px 112px; width: 100%; max-width: 1480px; }
@@ -109,7 +109,7 @@ main { flex: 1; padding: 24px 32px 112px; width: 100%; max-width: 1480px; }
 .stat-value small { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 3px; }
 .stat.accent { background: var(--primary-deep); border-color: var(--primary-deep); }
 .stat.accent .stat-label { color: var(--on-dark-muted); }
-.stat.accent .stat-value { color: var(--lime); }
+.stat.accent .stat-value { color: var(--accent); }
 
 /* ---------- 검색·필터 ---------- */
 
@@ -142,7 +142,7 @@ thead th {
 tbody td { padding: 11px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; color: var(--body); }
 tbody tr:last-child td { border-bottom: 0; }
 tbody tr { cursor: pointer; transition: background .1s; }
-tbody tr:hover { background: #f7fbfb; }
+tbody tr:hover { background: #f5faff; }
 tbody tr.sel { background: var(--tint-strong); }
 tbody tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--action); }
 input[type='checkbox'] { accent-color: var(--action); width: 15px; height: 15px; }
@@ -152,8 +152,8 @@ input[type='checkbox'] { accent-color: var(--action); width: 15px; height: 15px;
 .sub { color: var(--muted); font-size: 12.5px; }
 .tag { display: inline-block; font-size: 11.5px; padding: 2px 7px; border-radius: 5px; background: var(--line-soft); color: var(--primary); }
 .kind { display: inline-block; font-size: 12px; font-weight: 650; padding: 2px 8px; border-radius: 5px; }
-.kind-corp { background: #e3f0f0; color: var(--primary); }
-.kind-private { background: #eef6e4; color: #4f7a2a; }
+.kind-corp { background: #e9f5ff; color: var(--primary); }
+.kind-private { background: #e4f8ee; color: #0f9a5f; }
 
 .empty { padding: 64px 20px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .empty .btn { margin-top: 14px; }
@@ -164,7 +164,7 @@ input[type='checkbox'] { accent-color: var(--action); width: 15px; height: 15px;
   position: fixed; left: var(--sidebar); right: 0; bottom: 0; z-index: 5;
   display: flex; align-items: center; gap: 18px;
   padding: 14px 32px; background: var(--surface); border-top: 1px solid var(--line);
-  box-shadow: 0 -6px 24px #00393a12;
+  box-shadow: 0 -6px 24px #0b1d4712;
 }
 .selected { font-size: 14px; color: var(--muted); min-width: 90px; }
 .selected strong { color: var(--action); font-size: 18px; margin-right: 2px; font-weight: 750; }
@@ -173,9 +173,9 @@ input[type='checkbox'] { accent-color: var(--action); width: 15px; height: 15px;
 .log { position: fixed; right: 24px; bottom: 86px; display: flex; flex-direction: column; gap: 8px; z-index: 10; max-width: 380px; }
 .toast {
   background: var(--primary-deeper); color: var(--on-dark); padding: 12px 15px; border-radius: 9px; font-size: 13px; line-height: 1.5;
-  box-shadow: var(--shadow-md); animation: in .18s ease-out; border-left: 3px solid var(--lime);
+  box-shadow: var(--shadow-md); animation: in .18s ease-out; border-left: 3px solid var(--accent);
 }
-.toast.err { border-left-color: #f08a77; }
+.toast.err { border-left-color: #fc5356; }
 @keyframes in { from { opacity: 0; transform: translateY(6px); } }
 
 .spinner {

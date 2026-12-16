@@ -409,7 +409,7 @@ export default function Home() {
         </div>
         <div className="tasks">
           {tasks.map((t) => (
-            <button key={t.id} className="btn btn-primary" disabled={!selected.size || running} onClick={() => runTask(t.id)}>
+            <button key={t.id} className="btn btn-primary" disabled={!t.ready || !selected.size || running} onClick={() => runTask(t.id)}>
               {running === t.id ? `${t.name} 중…` : t.name}
               {!t.ready && <span className="soon">준비 중</span>}
             </button>
