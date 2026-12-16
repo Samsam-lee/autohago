@@ -8,6 +8,7 @@
     "wehago:login": "node src/wehago-login.js",
     "wehago:check": "node src/wehago-check.js",
     "wehago:autologin": "node src/wehago-autologin-cli.js",
+    "wehago:record": "node src/wehago-record.js",
     "web": "next build && next start -H 127.0.0.1 -p 4310",
     "web:dev": "next dev -H 127.0.0.1 -p 4310"
   },

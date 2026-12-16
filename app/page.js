@@ -49,6 +49,7 @@ export default function Home() {
   const [filter, setFilter] = useState('all');
   const [query, setQuery] = useState('');
   const [tasks, setTasks] = useState([]);
+  const [running, setRunning] = useState(null); // 실행 중인 작업 id
   const [login, setLogin] = useState('check');
   const [loading, setLoading] = useState(false);
   const [updated, setUpdated] = useState('');
@@ -202,11 +203,19 @@ export default function Home() {
     });
 
   async function runTask(taskId) {
-    const { status, data } = await api('/api/tasks', {
-      method: 'POST',
-      body: JSON.stringify({ task: taskId, clients: [...selected] }),
-    });
-    toast(data.message ?? `처리됨 (${status})`, status >= 400 && status !== 501);
+    const name = tasks.find((t) => t.id === taskId)?.name ?? taskId;
+    setRunning(taskId);
+    try {
+      if (tasks.find((t) => t.id === taskId)?.ready) toast(`${name} 시작 (${selected.size}곳)`);
+      const { status, data } = await api('/api/tasks', {
+        method: 'POST',
+        body: JSON.stringify({ task: taskId, clients: [...selected] }),
+      });
+      for (const r of data.results ?? []) toast(r.message, !r.ok);
+      toast(data.message ?? `처리됨 (${status})`, status >= 400 && status !== 501);
+    } finally {
+      setRunning(null);
+    }
   }
 
   // ---------- 화면 ----------
@@ -400,8 +409,8 @@ export default function Home() {
         </div>
         <div className="tasks">
           {tasks.map((t) => (
-            <button key={t.id} className="btn btn-primary" disabled={!selected.size} onClick={() => runTask(t.id)}>
-              {t.name}
+            <button key={t.id} className="btn btn-primary" disabled={!selected.size || running} onClick={() => runTask(t.id)}>
+              {running === t.id ? `${t.name} 중…` : t.name}
               {!t.ready && <span className="soon">준비 중</span>}
             </button>
           ))}
