@@ -251,6 +251,8 @@ export default function Home() {
           이 PC의 위하고 계정으로
           <br />
           작업합니다.
+          <br />
+          <a className="foot-link" href="/">← ERP로 돌아가기</a>
         </div>
       </aside>
 

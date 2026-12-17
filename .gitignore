@@ -5,3 +5,4 @@ logs/
 build/
 .next/
 next-env.d.ts
+data/

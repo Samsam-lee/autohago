@@ -1,7 +1,7 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'autohago · 수임처 자동화',
+  title: 'autohago · 세무 업무 ERP',
 };
 
 export default function RootLayout({ children }) {

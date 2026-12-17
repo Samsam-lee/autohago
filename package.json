@@ -10,7 +10,10 @@
     "wehago:autologin": "node src/wehago-autologin-cli.js",
     "wehago:record": "node src/wehago-record.js",
     "web": "next build && next start -H 127.0.0.1 -p 4310",
-    "web:dev": "next dev -H 127.0.0.1 -p 4310"
+    "web:dev": "next dev -H 127.0.0.1 -p 4310",
+    "erp": "node src/erp/cli.js",
+    "erp:start": "next build && next start -p 4310",
+    "runner": "node src/runner/index.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
